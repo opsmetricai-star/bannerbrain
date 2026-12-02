@@ -43,7 +43,7 @@ export function Bento({ items }: { items: { title: string; text: string; visual:
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {items.map((i) => (
-        <Link key={i.title} href={i.href} className="group flex flex-col rounded-2xl border-2 border-panel bg-white p-1 shadow-[0_18px_30px_-20px_rgba(90,150,120,.5)] transition hover:-translate-y-1 hover:border-brand/40">
+        <Link key={i.title} href={i.href} className="group flex flex-col rounded-2xl border-2 border-panel bg-white p-1 shadow-[0_18px_30px_-20px_rgba(180,130,150,.5)] transition hover:-translate-y-1 hover:border-brand/40">
           <div className="relative h-[290px] overflow-hidden rounded-xl bg-gradient-to-b from-page/60 to-white p-4"><Visual name={i.visual} /><div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white" /></div>
           <div className="p-5"><h3 className="h3">{i.title}</h3><p className="lead mt-3 !text-base">{i.text}</p></div>
         </Link>
@@ -166,7 +166,7 @@ export function Cta() {
   return (
     <section className="wrap pb-20 pt-6">
       <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-16 text-center text-white lg:py-28">
-        <div className="absolute -left-24 -top-24 size-80 rounded-full bg-brand/40 blur-3xl" /><div className="absolute -bottom-32 -right-16 size-96 rounded-full bg-emerald-300/25 blur-3xl" />
+        <div className="absolute -left-24 -top-24 size-80 rounded-full bg-brand/40 blur-3xl" /><div className="absolute -bottom-32 -right-16 size-96 rounded-full bg-violet-400/25 blur-3xl" />
         <div className="relative"><h2 className="h2 mx-auto max-w-2xl">Your next winning ad is a few clicks away</h2><p className="mx-auto mt-4 max-w-xl text-white/70">Set up a brand, generate a batch and score it before you spend a cent on media.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/signup" className="btn btn-primary btn-lg">Try For Free Now</Link><Link href="/app/ad-creatives" className="btn btn-white btn-lg">Generate Ad Creatives</Link></div></div>
       </div>

@@ -4,7 +4,7 @@ export type SizeName = keyof typeof sizes;
 export const layouts = ["Split", "Overlay", "Bold", "Minimal", "Frame"] as const;
 export type Design = { headline: string; subheadline: string; cta: string; layout: (typeof layouts)[number]; size: SizeName; primary: string; secondary: string; brandName: string; imagePath?: string; logoPath?: string };
 
-const readable = (hex: string) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150 ? "#07231a" : "#ffffff"; };
+const readable = (hex: string) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150 ? "#0f082b" : "#ffffff"; };
 
 function wrap(g: CanvasRenderingContext2D, text: string, maxW: number) {
   const lines: string[] = []; let line = "";
@@ -75,5 +75,5 @@ export function drawBanner(c: HTMLCanvasElement, d: Design, img?: HTMLImageEleme
   }
   g.globalAlpha = 1; g.textBaseline = "top";
   if (logo) { const lw = 16 * u, lh = Math.min(12 * u, (logo.height / logo.width) * lw); g.drawImage(logo, 6 * u, 6 * u, (lh * logo.width) / logo.height, lh); }
-  else if (d.brandName) { g.font = font(700, 3.6 * u); const bw = g.measureText(d.brandName).width; g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(5 * u, 5 * u, bw + 4 * u, 6.4 * u); g.fillStyle = "#07231a"; g.fillText(d.brandName, 7 * u, 6.4 * u); }
+  else if (d.brandName) { g.font = font(700, 3.6 * u); const bw = g.measureText(d.brandName).width; g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(5 * u, 5 * u, bw + 4 * u, 6.4 * u); g.fillStyle = "#0f082b"; g.fillText(d.brandName, 7 * u, 6.4 * u); }
 }

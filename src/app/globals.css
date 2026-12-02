@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #0f9f5f;
-  --color-brand-dark: #0b7f4c;
-  --color-brand-soft: #e3f5ec;
-  --color-ink: #07231a;
-  --color-ink-2: #12392b;
-  --color-muted: #47655a;
-  --color-page: #eff5f1;
-  --color-panel: #dfeae4;
-  --color-foot: #f7fbf8;
+  --color-brand: #ef2b70;
+  --color-brand-dark: #d41b5c;
+  --color-brand-soft: #fde7ef;
+  --color-ink: #0f082b;
+  --color-ink-2: #241a47;
+  --color-muted: #574977;
+  --color-page: #f5eff2;
+  --color-panel: #ebe1e6;
+  --color-foot: #fbf7f8;
   --font-display: "Cal Sans", "Inter", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
@@ -24,11 +24,11 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; }
   .h2 { @apply text-[32px] leading-[1.15] lg:text-5xl lg:leading-[56px]; }
   .h3 { @apply text-[26px] leading-tight lg:text-[34px] lg:leading-[44px]; }
   .lead { @apply text-base text-muted lg:text-lg; }
-  .card { @apply rounded-3xl bg-white; box-shadow: 0 20px 35px -15px rgba(150,190,170,.5), 0 0 40px 0 rgba(150,190,170,.12); }
+  .card { @apply rounded-3xl bg-white; box-shadow: 0 20px 35px -15px rgba(203,179,191,.5), 0 0 40px 0 rgba(203,179,191,.12); }
   .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[10px] px-7 py-3.5 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply bg-brand text-white hover:-translate-y-0.5 hover:bg-brand-dark; box-shadow: 0 14px 30px -8px rgba(15,159,95,.5); }
+  .btn-primary { @apply bg-brand text-white hover:-translate-y-0.5 hover:bg-brand-dark; box-shadow: 0 14px 30px -8px rgba(239,43,112,.5); }
   .btn-soft { @apply bg-brand-soft text-brand hover:bg-brand hover:text-white; }
-  .btn-white { @apply bg-white text-ink hover:-translate-y-0.5; box-shadow: 0 12px 30px -10px rgba(110,160,135,.45); }
+  .btn-white { @apply bg-white text-ink hover:-translate-y-0.5; box-shadow: 0 12px 30px -10px rgba(190,150,165,.45); }
   .btn-dark { @apply bg-ink text-white hover:bg-ink-2; }
   .btn-lg { @apply px-8 py-5 text-base; font-family: var(--font-display); }
   .eyebrow { @apply text-lg font-semibold text-brand lg:text-[28px]; font-family: var(--font-display); }
@@ -48,6 +48,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; }
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] > summary .plus { transform: rotate(45deg); }
-.checker { background-color: #fff; background-image: conic-gradient(#e6efe9 25%, transparent 0 50%, #e6efe9 0 75%, transparent 0); background-size: 16px 16px; }
+.checker { background-color: #fff; background-image: conic-gradient(#f1e8ec 25%, transparent 0 50%, #f1e8ec 0 75%, transparent 0); background-size: 16px 16px; }
 @media (prefers-reduced-motion: reduce) { .marquee, .float, .rise { animation: none; } }
 @media print { aside, header, .no-print { display: none !important; } body { background: #fff; } }

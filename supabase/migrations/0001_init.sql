@@ -20,7 +20,7 @@ $$ select exists(select 1 from memberships where user_id = auth.uid() and role =
 create table public.brands (
   id uuid primary key default gen_random_uuid(), org_id uuid not null default public.my_org() references public.organizations on delete cascade,
   name text not null check (char_length(name) between 1 and 100), website text default '', description text default '', audience text default '', voice text default 'friendly',
-  primary_color text not null default '#0f9f5f', secondary_color text not null default '#07231a', logo_path text, created_at timestamptz not null default now());
+  primary_color text not null default '#ef2b70', secondary_color text not null default '#0f082b', logo_path text, created_at timestamptz not null default now());
 create table public.assets (
   id uuid primary key default gen_random_uuid(), org_id uuid not null default public.my_org() references public.organizations on delete cascade,
   name text not null default 'asset', kind text not null default 'upload', path text not null, created_at timestamptz not null default now());

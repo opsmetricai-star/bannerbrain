@@ -12,7 +12,7 @@ type Tpl = { id: string; name: string; data: Pick<Design, "layout" | "size" | "p
 export default function Templates() {
   const { brand, orgId } = useWorkspace();
   const [list, setList] = useState<Tpl[]>([]);
-  const [tpl, setTpl] = useState<Tpl["data"]>({ layout: "Split", size: "Square 1080×1080", primary: "#0f9f5f", secondary: "#07231a", cta: "Shop now" });
+  const [tpl, setTpl] = useState<Tpl["data"]>({ layout: "Split", size: "Square 1080×1080", primary: "#ef2b70", secondary: "#0f082b", cta: "Shop now" });
   const [headlines, setHeadlines] = useState("Fresh stock just landed\nMade to last longer");
   const [images, setImages] = useState<string[]>([]);
   const [grid, setGrid] = useState<Design[]>([]);

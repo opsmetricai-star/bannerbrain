@@ -54,7 +54,7 @@ export function Header() {
       </div>
       <header className="sticky top-0 z-50 px-3 pt-3 lg:pt-4" onMouseLeave={() => setOpen(null)}>
         <div className="relative mx-auto max-w-[1250px]">
-          <nav className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-[0_18px_40px_-22px_rgba(60,130,100,.45)] lg:px-6 xl:py-6">
+          <nav className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-[0_18px_40px_-22px_rgba(150,100,120,.45)] lg:px-6 xl:py-6">
             <Logo />
             <div className="hidden items-center text-sm font-medium xl:flex">
               {trigger("f", "Features")}{trigger("s", "Solutions")}{link("/enterprise", "Enterprise")}{link("/roi-calculator", "ROI Calculator")}{link("/pricing", "Pricing")}
@@ -77,7 +77,7 @@ export function Header() {
                 <div className="grid grid-cols-[1fr_245px] gap-10">
                   <div>{solutionGroups.map((g) => <MenuGroup key={g.label} g={g} />)}</div>
                   <Link href="/client-stories/sample-playbook" className="mb-6 flex flex-col justify-between rounded-xl bg-ink p-6 text-white">
-                    <span className="chip self-start !bg-white/10 !text-emerald-300">Playbook</span>
+                    <span className="chip self-start !bg-white/10 !text-pink-300">Playbook</span>
                     <span className="font-display text-2xl leading-8">How a fashion label can test thirty ad concepts in a week</span>
                     <span><b className="font-display text-3xl">10×3</b><span className="block text-xs uppercase text-white/50">angles × formats</span></span>
                   </Link>

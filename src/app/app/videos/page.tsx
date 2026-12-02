@@ -31,7 +31,7 @@ export default function Videos() {
     const tick = (now: number) => {
       const t = (Math.max(0, now - start.current) / 1000) % seconds;
       const span = seconds / beats.length, i = Math.min(beats.length - 1, Math.floor(t / span)), p = (t - i * span) / span;
-      const d: Design = { headline: beats[i].caption, subheadline: beats[i].sub, cta: i === beats.length - 1 ? cta : "", layout: "Overlay", size, primary: brand?.primary_color || "#0f9f5f", secondary: brand?.secondary_color || "#07231a", brandName: brand?.name || "" };
+      const d: Design = { headline: beats[i].caption, subheadline: beats[i].sub, cta: i === beats.length - 1 ? cta : "", layout: "Overlay", size, primary: brand?.primary_color || "#ef2b70", secondary: brand?.secondary_color || "#0f082b", brandName: brand?.name || "" };
       const zoom = motion === "Slow zoom" ? 1 + (t / seconds) * 0.18 : motion === "Pop in" ? 1.12 - Math.min(1, p * 4) * 0.1 : 1.1;
       if (canvas.current) drawBanner(canvas.current, d, img, logo, { zoom, reveal: Math.min(1, p * 4), dx: motion === "Drift" ? Math.sin((t / seconds) * Math.PI * 2) * 4 : 0 });
       raf = requestAnimationFrame(tick);

@@ -2,10 +2,10 @@
 
 Reference: adcreative.ai (the brief said "adcreativee.ai"; the supplied screenshots show AdCreative.ai). Audited 2 December 2026.
 
-## Design system observed, and the green mapping
+## Design system observed, and palette
 
 Inter body, Cal Sans headings, 80px desktop H1, 48px H2, 24px card radius, 10px button radius, floating white nav,
-dark announcement bar, mega menus. Pink #EF2B70 became green #0F9F5F, navy #0F082B became #07231A, blush page #F5EFF2 became #EFF5F1.
+dark announcement bar, mega menus. The reference palette is used: pink #EF2B70, navy #0F082B, blush #F5EFF2 (an earlier green variant was reverted on request).
 
 ## Homepage section order
 

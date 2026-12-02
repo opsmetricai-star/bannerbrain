@@ -50,7 +50,7 @@ export function Studio() {
   const [dirty, setDirty] = useState(true);
   const [ok, setOk] = useState("");
 
-  const base = (c: Concept): Design => ({ headline: c.headline, subheadline: c.subheadline, cta: c.cta, layout: "Split", size: "Square 1080×1080", primary: brand?.primary_color || "#0f9f5f", secondary: brand?.secondary_color || "#07231a", brandName: brand?.name || "", logoPath: brand?.logo_path || undefined, imagePath: design?.imagePath });
+  const base = (c: Concept): Design => ({ headline: c.headline, subheadline: c.subheadline, cta: c.cta, layout: "Split", size: "Square 1080×1080", primary: brand?.primary_color || "#ef2b70", secondary: brand?.secondary_color || "#0f082b", brandName: brand?.name || "", logoPath: brand?.logo_path || undefined, imagePath: design?.imagePath });
   const open = (c: Concept, i: number) => { setDesign({ ...base(c), layout: layouts[i % layouts.length] }); setSavedId(""); setDirty(true); setOk(""); };
 
   useEffect(() => {
