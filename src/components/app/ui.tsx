@@ -76,5 +76,5 @@ export function Output({ value }: { value: unknown }) {
 const flat = (v: unknown): string => (typeof v !== "object" || v === null ? String(v) : Object.values(v).map(flat).join("\n"));
 function CopyButton({ text }: { text: string }) {
   const [done, setDone] = useState(false);
-  return <button className="no-print mt-3 cursor-pointer text-xs font-semibold text-brand" onClick={async () => { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500); }}>{done ? "Copied ✓" : "Copy"}</button>;
+  return <button className="no-print mt-3 cursor-pointer text-xs font-semibold text-brand" onClick={async () => { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500); }}>{done ? "Copied" : "Copy"}</button>;
 }

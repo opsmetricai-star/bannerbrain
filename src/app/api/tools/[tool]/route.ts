@@ -28,7 +28,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ tool: s
   if (brandId) brand = (await sb.from("brands").select("*").eq("id", brandId).single()).data;
 
   const quota = await sb.rpc("consume_ai");
-  if (quota.error) return fail("Could not check your usage. Has the database migration been run?", 500);
+  if (quota.error) return fail("Usage could not be verified. Please try again.", 500);
   if (!quota.data) return fail("You have reached today's AI request limit for your plan.", 429);
 
   try {
@@ -42,7 +42,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ tool: s
       await sb.from("assets").insert({ path, name: result.title, kind: "generated" });
       output = { ...output, path };
     }
-    const { image: _image, ...stored } = input.data as Record<string, unknown>;
+    const { image: _image, file: _file, ...stored } = input.data as Record<string, unknown>;
     const saved = await sb.from("creatives").insert({ tool: name, title: result.title, input: stored, output, score: result.score ?? null, brand_id: brand ? brandId : null }).select("id").single();
     if (saved.error) throw new Error(saved.error.message);
     return NextResponse.json({ id: saved.data.id, title: result.title, output });

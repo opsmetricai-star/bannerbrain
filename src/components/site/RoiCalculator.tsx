@@ -30,8 +30,8 @@ export function RoiCalculator() {
         <div className="card mt-6 !rounded-xl !bg-ink p-8 text-white">
           <p className="text-white/70">Your recommended plan</p>
           <p className="mt-2 font-display text-4xl">{r ? `${r.plan.name} · $${r.plan.price}/mo` : "$ -- /m"}</p>
-          <p className="mt-3 text-sm text-white/70">{!r ? "Complete the details on the left to see a plan." : r.covers ? "Covers your seats and creative volume." : "Your volume exceeds our standard plans. Ask us about Enterprise."}</p>
-          <Link href="/signup" className="btn btn-primary mt-5">Try for free now</Link>
+          <p className="mt-3 text-sm text-white/70">{!r ? "Complete the details on the left to see a plan." : r.covers ? "Covers your seats and creative volume." : "This volume exceeds standard plan capacity."}</p>
+          <Link href="/signup" className="btn btn-primary mt-5">Sign up</Link>
         </div>
       </div>
     </div>

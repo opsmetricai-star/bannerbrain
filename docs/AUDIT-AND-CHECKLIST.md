@@ -62,3 +62,10 @@ AI through the app: only ad-creatives succeeded. Google then returned 403 "free 
 - [ ] Email sign-up confirmation and password recovery emails
 - [ ] Real Stripe checkout and webhook (needs signing secret and a deployed URL)
 - [ ] Google sign-in (provider disabled in Supabase)
+
+## B2B quality pass
+
+Added invoice extraction (/app/invoices), removed emojis, lead forms and the contact, affiliate, agency, media and legal-notice pages,
+limited public call-to-action buttons to account actions, added /checkout and /auth/confirm, and rewrote copy for business buyers.
+Earlier sections above that mention the removed pages are superseded.
+Open: Gemini key refused (403) so no AI workflow is verified; no live deployment; no support contact channel; legal pages need legal review.

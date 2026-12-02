@@ -2,12 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { checkCopy } from "../src/lib/compliance.ts";
-import { analyse, parseCsv, sampleCsv } from "../src/lib/metrics.ts";
+import { analyze, parseCsv, sampleCsv } from "../src/lib/metrics.ts";
 import { readPage } from "../src/lib/safe-fetch.ts";
 import { planForAmount, verifySignature } from "../src/lib/stripe.ts";
 
 test("metrics are computed exactly and fatigue is flagged", () => {
-  const a = analyse(parseCsv(sampleCsv()));
+  const a = analyze(parseCsv(sampleCsv()));
   assert.equal(a.total.impressions, 120000);
   assert.equal(a.total.spend, 1200);
   assert.equal(a.total.roas, 4800 / 1200);
@@ -30,4 +30,12 @@ test("stripe signature and plan mapping", () => {
   assert.equal(verifySignature(body + " ", `t=${t},v1=${sig}`, "whsec_test"), false);
   assert.equal(verifySignature(body, `t=${t - 4000},v1=${sig}`, "whsec_test"), false);
   assert.deepEqual([4700, 5700, 9700, 1].map(planForAmount), ["starter", "plus", "pro", null]);
+});
+
+import { invoicesToCsv, validateInvoice } from "../src/lib/invoice.ts";
+test("invoice arithmetic checks and formula-safe export", () => {
+  const inv = { vendor: "=cmd", invoiceNumber: "1", issueDate: "2026-12-01", dueDate: "", currency: "USD", lines: [{ description: "Media", quantity: 2, unitPrice: 50, amount: 100 }], subtotal: 100, tax: 10, total: 110 };
+  assert.deepEqual(validateInvoice(inv), []);
+  assert.equal(validateInvoice({ ...inv, total: 120 }).length, 1);
+  assert.ok(invoicesToCsv([inv]).includes(`"'=cmd"`));
 });

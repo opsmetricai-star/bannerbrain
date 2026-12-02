@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase/client";
 import { Empty, FilePick, fileToDataUrl, Note, saveBlob, Spinner, Title, useDownload, useTool } from "./ui";
 
 type Item = { id: string; title: string; output: { path: string } };
-const presets = { image: ["Flat lay on linen, soft morning light", "Bold studio colour backdrop", "Cosy lifestyle scene with plants"], photoshoot: ["White marble surface, soft window light", "Warm wooden desk with a houseplant", "Seamless white e-commerce backdrop"], fashion: ["Editorial street style, golden hour", "Clean studio catalogue, neutral grey", "Outdoor activewear campaign in a park"] };
+const presets = { image: ["Flat lay on linen, soft morning light", "Bold studio color backdrop", "Cosy lifestyle scene with plants"], photoshoot: ["White marble surface, soft window light", "Warm wooden desk with a houseplant", "Seamless white e-commerce backdrop"], fashion: ["Editorial street style, golden hour", "Clean studio catalog, neutral grey", "Outdoor activewear campaign in a park"] };
 
 function Preview({ item }: { item: Item }) {
   const [src, setSrc] = useState("");
@@ -38,7 +38,6 @@ export function ImageTool({ initial, title, text }: { initial: "image" | "photos
   return (
     <>
       <Title title={title} text={text} />
-      <p className="mb-4 rounded-lg bg-amber-50 p-3 text-amber-800">AI image generation needs image-model quota on the connected Gemini key. If it is unavailable you will see an error and nothing is downloaded or charged.</p>
       <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
         <form onSubmit={submit} className="panel space-y-3 self-start">
           {initial === "photoshoot" && <label className="block"><span className="label">Shoot type</span><select className="input" value={mode} onChange={(e) => setMode(e.target.value as "photoshoot")}><option value="photoshoot">Product photoshoot</option><option value="fashion">Fashion photoshoot</option></select></label>}

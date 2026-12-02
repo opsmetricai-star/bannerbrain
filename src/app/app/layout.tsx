@@ -13,6 +13,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!data.user) redirect("/login");
   await sb.rpc("accept_invite");
   const org = await sb.rpc("my_org");
-  if (!org.data) return <p className="p-10">Your workspace could not be loaded. Check that the database migration has been run.</p>;
+  if (!org.data) return <p className="p-10">Your workspace could not be loaded. Please refresh the page.</p>;
   return <Shell orgId={org.data as string} email={data.user.email || ""}>{children}</Shell>;
 }

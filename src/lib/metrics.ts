@@ -36,7 +36,7 @@ function totals(rows: AdRow[]) {
   return { ...s, ctr: div(s.clicks, s.impressions), cpc: div(s.spend, s.clicks), cpa: div(s.spend, s.conversions), roas: div(s.revenue, s.spend) };
 }
 
-export function analyse(rows: AdRow[]) {
+export function analyze(rows: AdRow[]) {
   const total = totals(rows);
   const names = [...new Set(rows.map((r) => r.creative))];
   const creatives = names.map((name) => {

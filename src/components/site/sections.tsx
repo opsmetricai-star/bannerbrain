@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { comparison, paidPlans } from "@/lib/plans";
+import { Icon, type IconName } from "../Icon";
 import { GoogleG } from "./Logo";
 import { Visual, type VisualName } from "./visuals";
 
 export function CtaButtons({ center = false, primaryFirst = true }: { center?: boolean; primaryFirst?: boolean }) {
-  const p = <Link key="p" href="/signup" className="btn btn-primary btn-lg">Try For Free Now <span aria-hidden>❖</span></Link>;
-  const g = <Link key="g" href="/signup?provider=google" className="btn btn-white btn-lg"><GoogleG /> Start Free With Google</Link>;
+  const p = <Link key="p" href="/signup" className="btn btn-primary btn-lg">Sign up</Link>;
+  const g = <Link key="g" href="/signup?provider=google" className="btn btn-white btn-lg"><GoogleG /> Sign up with Google</Link>;
   return <div className={`flex flex-col gap-3 sm:flex-row sm:flex-wrap ${center ? "items-stretch sm:items-center sm:justify-center" : ""}`}>{primaryFirst ? [p, g] : [g, p]}</div>;
 }
 
@@ -20,7 +21,7 @@ export function SplitCard({ s }: { s: Split }) {
           {s.kicker && <p className="eyebrow mb-1">{s.kicker}</p>}
           <h3 className="h2">{s.title}</h3>
           <p className="lead mt-5">{s.text}</p>
-          {s.points && <ul className="mt-6 space-y-3">{s.points.map((p) => <li key={p} className="flex gap-3 text-base text-muted"><span className="font-bold text-brand">✓</span>{p}</li>)}</ul>}
+          {s.points && <ul className="mt-6 space-y-3">{s.points.map((p) => <li key={p} className="flex gap-3 text-base text-muted"><Icon name="check" className="mt-1 size-4 text-brand" />{p}</li>)}</ul>}
           <div className="mt-8"><CtaButtons primaryFirst /></div>
         </div>
         <div className={`flex min-h-[360px] flex-col justify-center bg-page p-5 sm:p-10 ${s.flip ? "lg:order-1 lg:rounded-r-3xl" : "lg:rounded-l-3xl"}`}><Visual name={s.visual} /></div>
@@ -73,7 +74,7 @@ export function Steps({ title, steps }: { title: string; steps: { title: string;
   );
 }
 
-export function QuoteWall({ title, text, cards }: { title: string; text: string; cards: [string, string, string, string][] }) {
+export function QuoteWall({ title, text, cards }: { title: string; text: string; cards: [IconName, string, string, string][] }) {
   return (
     <section className="wrap py-16">
       <Heading title={title} />
@@ -81,7 +82,7 @@ export function QuoteWall({ title, text, cards }: { title: string; text: string;
       <div className="gap-6 sm:columns-2 lg:columns-4">
         {cards.map(([emoji, who, head, body]) => (
           <article key={who} className="card mb-6 break-inside-avoid p-6">
-            <span className="grid size-12 place-items-center rounded-full bg-brand-soft text-2xl">{emoji}</span>
+            <span className="grid size-12 place-items-center rounded-full bg-brand-soft text-brand"><Icon name={emoji} className="size-6" /></span>
             <h3 className="mt-4 text-xl">{who}</h3>
             <p className="mt-3 font-semibold">{head}</p>
             <p className="mt-2 text-muted">{body}</p>
@@ -89,13 +90,13 @@ export function QuoteWall({ title, text, cards }: { title: string; text: string;
           </article>
         ))}
       </div>
-      <p className="mt-6 text-center"><Link href="/signup" className="btn btn-primary btn-lg">Try For Free Now</Link></p>
+      <p className="mt-6 text-center"><Link href="/signup" className="btn btn-primary btn-lg">Sign up</Link></p>
     </section>
   );
 }
 
 export function Ribbon() {
-  return <div className="bg-ink py-3 text-white"><Marquee items={["✦ NEW WORKSPACES GET 5 FREE DOWNLOAD CREDITS", "✦ CANCEL MONTHLY PLANS ANY TIME"]} className="text-xs font-bold tracking-wide" /></div>;
+  return <div className="bg-ink py-3 text-white"><Marquee items={["NEW WORKSPACES INCLUDE 5 DOWNLOAD CREDITS", "AI THAT ANALYZES, PREDICTS AND PRODUCES"]} className="text-xs font-bold tracking-wide" /></div>;
 }
 
 export function Pricing() {
@@ -103,7 +104,7 @@ export function Pricing() {
     <section id="pricing" className="scroll-mt-24 py-10">
       <Ribbon />
       <div className="wrap pt-16">
-        <Heading kicker="Fast Results, Sensible Spend" title="Pricing that Pulls Its Weight" text="Whether you are a startup, an agency or a larger team, plans are built so the work you save shows up quickly. Estimate your own numbers with the ROI calculator." />
+        <Heading kicker="Return on Every Seat" title="Pricing Aligned to Production Capacity" text="Select the AI capacity your team needs to cut production cost and accelerate campaign delivery." />
         <p className="mx-auto mb-8 w-max rounded-xl bg-white p-1.5"><span className="inline-block rounded-lg bg-ink px-6 py-2.5 font-bold text-white">Monthly billing</span></p>
         <div className="grid gap-6 lg:grid-cols-3">
           {paidPlans.map((p) => (
@@ -112,26 +113,26 @@ export function Pricing() {
               <h3 className="text-2xl">{p.name} Plan</h3>
               <p className="mt-3 min-h-12 text-muted">{p.blurb}</p>
               <p className="mt-6 text-xs font-bold uppercase text-muted">Great for</p>
-              <ul className="mt-2 min-h-14">{p.goodFor.map((g) => <li key={g}><span className="text-brand">✓</span> {g}</li>)}</ul>
+              <ul className="mt-2 min-h-14">{p.goodFor.map((g) => <li key={g}><Icon name="check" className="text-brand" /> {g}</li>)}</ul>
               <p className="mt-4 rounded-lg bg-page p-3"><span className="block text-xs text-muted">Monthly credits</span><b>{p.credits} credits / month</b></p>
               <p className="mt-6"><span className="font-display text-5xl">${p.price}</span><span className="text-muted"> /month</span></p>
-              <Link href={`/app/billing?plan=${p.id}`} className={`btn mt-6 w-full ${p.popular ? "btn-primary" : "btn-soft"}`}>Choose {p.name}</Link>
+              <Link href={`/checkout?plan=${p.id}`} className={`btn mt-6 w-full ${p.popular ? "btn-primary" : "btn-soft"}`} prefetch={false}>Sign up</Link>
               <p className="mt-3 text-center text-xs text-muted">Billed monthly through Stripe</p>
             </div>
           ))}
         </div>
         <div className="card mt-6 flex flex-col items-start justify-between gap-4 !bg-ink p-8 text-white md:flex-row md:items-center">
-          <div><h3 className="text-2xl">Enterprise plan</h3><p className="mt-2 text-white/70">Custom credit volumes, seat counts and onboarding for larger organisations.</p></div>
-          <Link href="/enterprise#contact-sales" className="btn btn-primary">Talk to sales</Link>
+          <div><h3 className="text-2xl">Enterprise scale</h3><p className="mt-2 text-white/70">Governed workflows for organizations running multiple brands and teams.</p></div>
+          <Link href="/signup" className="btn btn-primary">Sign up</Link>
         </div>
         <div className="card mt-10 overflow-x-auto p-4 sm:p-8">
           <table className="w-full min-w-[520px] text-left">
             <thead><tr><th className="py-3 font-display text-lg">Compare plans</th>{paidPlans.map((p) => <th key={p.id} className="px-3 text-center font-display text-lg">{p.name}</th>)}</tr></thead>
-            <tbody>{comparison.map(([name, vals]) => <tr key={name} className="border-t border-panel"><td className="py-3.5">{name}</td>{vals.map((v, i) => <td key={i} className="text-center font-semibold">{v === true ? <span className="text-brand">✓</span> : v}</td>)}</tr>)}</tbody>
+            <tbody>{comparison.map(([name, vals]) => <tr key={name} className="border-t border-panel"><td className="py-3.5">{name}</td>{vals.map((v, i) => <td key={i} className="text-center font-semibold">{v === true ? <Icon name="check" className="text-brand" /> : v}</td>)}</tr>)}</tbody>
           </table>
-          <p className="mt-4 text-xs text-muted">*AI image generation depends on availability and quota at our model provider.</p>
+          <p className="mt-4 text-xs text-muted">*AI image generation is subject to model capacity.</p>
         </div>
-        <p className="mt-6 text-center text-muted">Curious how quickly BannerBrain could pay for itself? <Link href="/roi-calculator" className="text-brand underline">Estimate your return here</Link>.</p>
+        <p className="mt-6 text-center text-muted">Model the production savings for your team with the <Link href="/roi-calculator" className="text-brand underline">ROI calculator</Link>.</p>
       </div>
       <div className="mt-14"><Ribbon /></div>
     </section>
@@ -139,24 +140,24 @@ export function Pricing() {
 }
 
 export const homeFaq: [string, string][] = [
-  ["What is a “credit”?", "A credit is spent when you download a finished creative. Plans include a monthly allowance that resets each month. Previewing and editing designs does not spend credits."],
-  ["What are “brands”?", "A brand stores your name, logo, colours, voice and audience. Every tool reads it, so output stays recognisably yours."],
-  ["Can I generate without limit?", "AI requests have a generous daily cap that depends on your plan. This protects service quality. Editing layouts in the studio is not capped."],
-  ["Which images can I use?", "Upload your own product photos and logos, or generate images with AI where your plan and our model provider's quota allow."],
-  ["What does the text generator do?", "It writes headlines, primary text and calls to action using established frameworks such as AIDA, PAS and BAB, guided by your brand profile."],
-  ["What is in Creative Insights?", "Upload a CSV export from your ad platform and BannerBrain calculates CTR, cost per result and return, ranks creatives and flags signs of fatigue."],
-  ["How many people can use one account?", "Starter includes one seat, Plus three and Pro ten. Invite teammates from Settings."],
-  ["How do I cancel or ask for a refund?", "Contact us through the support form with your account email. Refund requests are reviewed individually, subject to the subscriber terms."],
-  ["Do you connect directly to ad platforms?", "Not yet. You can download correctly sized files for each placement and import performance data by CSV."],
+  ["What is a download credit?", "A download credit is used when a finished creative is first downloaded. Monthly allowances reset each billing month."],
+  ["What is a brand profile?", "It stores name, logo, colors, voice and audience. Every AI workflow applies it to keep output consistent."],
+  ["How much AI capacity is included?", "Each plan carries a daily AI request allowance. Layout editing is unlimited."],
+  ["Which imagery can teams use?", "Upload owned photography and logos, or generate images with AI, subject to model capacity."],
+  ["How does AI write ad copy?", "Models apply AIDA, PAS and BAB frameworks to your offer and brand profile."],
+  ["How does Creative Insights work?", "Import a CSV from your ad platform. BannerBrain computes performance, ranks creatives, flags fatigue and generates recommendations."],
+  ["How many people can use a workspace?", "Starter includes one seat, Plus includes three and Pro includes ten."],
+  ["How are subscriptions billed?", "Monthly through Stripe. A paid plan activates after Stripe confirms payment."],
+  ["Does BannerBrain connect to ad platforms?", "Export placement-ready files and import performance data by CSV. Direct platform connections are not offered."],
 ];
 
 export function Faq({ items = homeFaq }: { items?: [string, string][] }) {
   return (
     <section className="wrap py-16 lg:py-24">
-      <Heading title="FAQ" text="Your questions, answered. The details you need to get more from BannerBrain." />
+      <Heading title="FAQ" text="What decision-makers need to know before deploying BannerBrain." />
       <div className="mx-auto max-w-3xl space-y-3">
         {items.map(([q, a]) => <details key={q} className="card !rounded-xl p-5"><summary className="flex justify-between gap-4"><h3 className="text-lg">{q}</h3><span className="plus text-2xl leading-6 text-brand transition">+</span></summary><p className="mt-3 text-muted">{a}</p></details>)}
-        <p className="pt-4 text-center text-muted">More answers live in the <Link href="/help" className="text-brand underline">Help Center</Link>.</p>
+        <p className="pt-4 text-center text-muted">Find more answers in the <Link href="/help" className="text-brand underline">Help Center</Link>.</p>
       </div>
     </section>
   );
@@ -167,8 +168,8 @@ export function Cta() {
     <section className="wrap pb-20 pt-6">
       <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-16 text-center text-white lg:py-28">
         <div className="absolute -left-24 -top-24 size-80 rounded-full bg-brand/40 blur-3xl" /><div className="absolute -bottom-32 -right-16 size-96 rounded-full bg-violet-400/25 blur-3xl" />
-        <div className="relative"><h2 className="h2 mx-auto max-w-2xl">Your next winning ad is a few clicks away</h2><p className="mx-auto mt-4 max-w-xl text-white/70">Set up a brand, generate a batch and score it before you spend a cent on media.</p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/signup" className="btn btn-primary btn-lg">Try For Free Now</Link><Link href="/app/ad-creatives" className="btn btn-white btn-lg">Generate Ad Creatives</Link></div></div>
+        <div className="relative"><h2 className="h2 mx-auto max-w-2xl">Put AI at the center of your growth engine</h2><p className="mx-auto mt-4 max-w-xl text-white/70">Generate campaigns, predict weak points and decide where budget goes, in one workspace.</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/signup" className="btn btn-primary btn-lg">Sign up</Link><Link href="/login" className="btn btn-white btn-lg">Log in</Link></div></div>
       </div>
     </section>
   );

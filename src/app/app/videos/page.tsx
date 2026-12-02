@@ -13,7 +13,7 @@ export default function Videos() {
   const { brand, orgId } = useWorkspace();
   const { run, busy, error, setError } = useTool();
   const download = useDownload();
-  const [beats, setBeats] = useState<Beat[]>([{ caption: "Your hook here", sub: "Say why it matters" }, { caption: "Show the benefit", sub: "One clear reason" }, { caption: "Make the offer", sub: "Tell them what to do" }]);
+  const [beats, setBeats] = useState<Beat[]>([{ caption: "Launch faster", sub: "Campaign creative in minutes" }, { caption: "Spend smarter", sub: "Score every concept first" }, { caption: "Scale what works", sub: "Act on verified results" }]);
   const [cta, setCta] = useState("Shop now");
   const [size, setSize] = useState<SizeName>("Story 1080×1920");
   const [motion, setMotion] = useState<(typeof motions)[number]>("Slow zoom");
@@ -67,7 +67,7 @@ export default function Videos() {
 
   return (
     <>
-      <Title title="Video Studio" text="Motion ads composed from your photo, AI captions and brand colours." />
+      <Title title="Video Studio" text="Motion ads composed from your photo, AI captions and brand colors." />
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="space-y-4">
           <form onSubmit={write} className="panel grid gap-3 sm:grid-cols-[1fr_120px_auto] sm:items-end"><label><span className="label">Brief</span><input name="brief" required minLength={3} className="input" /></label><label><span className="label">Language</span><input name="language" defaultValue="English" className="input" /></label><button className="btn btn-primary !py-2.5" disabled={busy}>{busy ? "Writing…" : "Write captions"}</button></form>

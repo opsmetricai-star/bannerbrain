@@ -8,7 +8,8 @@ export async function middleware(req: NextRequest) {
     url.searchParams.set("next", req.nextUrl.pathname + req.nextUrl.search);
     return NextResponse.redirect(url);
   };
-  if (!configured) return toLogin();
+  const isForm = ["/login", "/signup"].includes(req.nextUrl.pathname);
+  if (!configured) return isForm ? NextResponse.next() : toLogin();
   let res = NextResponse.next({ request: req });
   const sb = createServerClient(SUPABASE_URL, SUPABASE_ANON, {
     cookies: {
@@ -21,7 +22,10 @@ export async function middleware(req: NextRequest) {
     },
   });
   const { data } = await sb.auth.getUser();
-  return data.user ? res : toLogin();
+  if (!isForm) return data.user ? res : toLogin();
+  if (!data.user) return res;
+  const next = req.nextUrl.searchParams.get("next");
+  return NextResponse.redirect(new URL(next && /^\/(?![\/\\])/.test(next) ? next : "/app", req.url));
 }
 
-export const config = { matcher: ["/app/:path*"] };
+export const config = { matcher: ["/app/:path*", "/login", "/signup"] };

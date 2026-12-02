@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: "BannerBrain — AI ad creative generator", template: "%s | BannerBrain" },
-  description: "Generate ad banners, copy, product visuals and motion ads, then score them before you spend.",
+  title: { default: "BannerBrain: AI advertising platform for business", template: "%s | BannerBrain" },
+  description: "BannerBrain is the AI platform that analyzes markets, generates campaigns, predicts weak creative and informs budget decisions for business teams.",
   icons: { icon: "/icon.svg" },
 };
 

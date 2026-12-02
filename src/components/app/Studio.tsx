@@ -60,7 +60,7 @@ export function Studio() {
       if (data.output.design) { setDesign(data.output.design); setSavedId(id); setDirty(false); }
       else if (data.output.concepts) setConcepts(data.output.concepts);
     });
-    else if (q.get("headline")) setDesign(base({ angle: "", headline: q.get("headline")!, subheadline: q.get("sub") || "", cta: q.get("cta") || "Learn more" }));
+    else if (q.get("headline")) setDesign(base({ angle: "", headline: q.get("headline")!, subheadline: q.get("sub") || "", cta: q.get("cta") || "Shop now" }));
   }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function generate(e: React.FormEvent<HTMLFormElement>) {
@@ -94,7 +94,7 @@ export function Studio() {
         <label><span className="label">Brief</span><input name="brief" required minLength={3} maxLength={2000} defaultValue={q.get("brief") || ""} className="input" placeholder="Product, offer and the reason to act" /></label>
         <label><span className="label">Language</span><input name="language" defaultValue="English" className="input" /></label>
         <label><span className="label">Concepts</span><select name="count" defaultValue="4" className="input">{[2, 4, 6, 8].map((n) => <option key={n}>{n}</option>)}</select></label>
-        <button className="btn btn-primary !py-2.5" disabled={busy}>✦ Generate</button>
+        <button className="btn btn-primary !py-2.5" disabled={busy}>Generate</button>
       </form>
       <Note text={error} />
       {busy && <div className="mt-6"><Spinner label="Writing concepts…" /></div>}

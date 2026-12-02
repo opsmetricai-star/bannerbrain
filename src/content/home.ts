@@ -1,42 +1,43 @@
+import type { IconName } from "@/components/Icon";
 import type { Split } from "@/components/site/sections";
 import type { VisualName } from "@/components/site/visuals";
 
 export const homeBento: { title: string; text: string; visual: VisualName; href: string }[] = [
-  { title: "Product Videos", text: "Turn a single product photo into a moving ad with captions, pacing and your brand colours.", visual: "video", href: "/product-videoshoot-ai" },
-  { title: "Ad Creatives", text: "Produce conversion-minded ad designs in seconds, sized for any advertising placement.", visual: "creatives", href: "/ad-creatives" },
-  { title: "Product Shoots", text: "Restage plain product photos into fashion and commerce imagery with AI scenes.", visual: "shoots", href: "/generate-product-photoshoots" },
-  { title: "Creative Utility Suite", text: "Handle the fiddly jobs in one place: cut out backgrounds, upscale, enhance and resize in a few clicks.", visual: "utility", href: "/creative-utility-suite" },
-  { title: "Creative Scoring AI", text: "Grade a creative before you advertise it and get specific, actionable ways to improve it.", visual: "scoring", href: "/creative-scoring" },
-  { title: "Competitor Insight AI", text: "Read a rival's website, map their angles and find the gaps you can own.", visual: "competitor", href: "/competitor-insights-ai" },
+  { title: "Product Videos", text: "AI writes the narrative and BannerBrain animates your product photo into a video ad, cutting production from days to minutes.", visual: "video", href: "/product-videoshoot-ai" },
+  { title: "Ad Creatives", text: "AI turns one brief into distinct, testable concepts with headlines, calls to action and placement-ready layouts.", visual: "creatives", href: "/ad-creatives" },
+  { title: "Product Shoots", text: "AI image models restage product photos into commerce and fashion scenes without booking a studio.", visual: "shoots", href: "/generate-product-photoshoots" },
+  { title: "Creative Utility Suite", text: "Automate production chores: background removal, upscaling and placement resizing in one workflow.", visual: "utility", href: "/creative-utility-suite" },
+  { title: "Creative Scoring AI", text: "AI analyzes each creative, predicts weak points and ranks the fixes before media budget is committed.", visual: "scoring", href: "/creative-scoring" },
+  { title: "Competitor Insight AI", text: "AI reads a rival's page, maps its positioning and identifies the openings your team can claim.", visual: "competitor", href: "/competitor-insights-ai" },
 ];
 
 export const homeSplits: Split[] = [
-  { title: "Generate Ad Creatives Made to Perform", text: "Create on-brand ad creatives in seconds. AI writes the angles, our layout engine builds every size, and scoring tells you which concepts deserve budget first.", points: ["Several distinct concepts from one short brief", "Every ad asset sized for the platforms you use", "On-brand and fully editable output"], visual: "builder" },
-  { eyebrow: "Built For E-Commerce Brands", title: "AI Product Photography in Moments", text: "Turn a simple product photo into studio-style imagery for listings and ads, without booking a shoot or waiting weeks for retouching.", points: ["Polished scenes from everyday product photos", "Describe any setting, surface or season"], visual: "ecom", flip: true },
-  { eyebrow: "From Product Shot To Video Ad", title: "AI Video Ads for Products", text: "Turn product photos into motion ads for performance campaigns and social feeds. Produce several variations, each with a different hook, and test which one holds attention.", points: ["Upload a product photo and export a video", "Write your own prompt or let AI take the lead"], visual: "prompts" },
-  { eyebrow: "Made for Small Businesses that Need Results Fast", title: "Turn Webpages into Ready-to-Run Ads", text: "Paste a product or landing page address. BannerBrain reads the offer, drafts headlines and assembles ad concepts you can edit and download.", points: ["No brief to write from scratch", "Languages and tones in one click", "Download in every common ad size"], visual: "instant", flip: true },
-  { eyebrow: "Unlock Deeper Audience Insight", title: "AI Turns Data into Personas", text: "Describe your business or scan your site and receive structured buyer personas with motivations, objections, channels and ready-to-test hooks.", points: ["Personas saved to your workspace", "Hooks written for each audience"], visual: "persona" },
-  { eyebrow: "Predict Performance and Brand Recall", title: "Scoring that Explains Itself", text: "Upload any ad image. AI estimates attention hotspots, grades clarity, brand presence and call to action, and lists the fixes worth making first.", points: ["Clear component-by-component grades", "Prioritised improvement tips"], visual: "scoring", flip: true },
-  { eyebrow: "Discover What Competitors Are Saying", title: "Practical Ad Intelligence", text: "Point BannerBrain at a competitor's page to break down their offer, audience, proof and calls to action, then generate counter-angles for your brand.", points: ["Side-by-side positioning analysis", "Printable PDF-ready reports"], visual: "competitor" },
+  { title: "AI that Produces Ad Creative at Scale", text: "BannerBrain generates concepts from a brief, composes every placement size and scores the drafts, so teams fund the strongest ideas first.", points: ["Multiple distinct angles from a single brief", "Every core placement size", "Brand-governed and fully editable"], visual: "builder" },
+  { eyebrow: "Built for E-Commerce Operators", title: "AI Product Photography, Without the Studio", text: "Image models convert standard product photos into campaign scenes, reducing shoot costs and shortening launch cycles.", points: ["Scenes generated from your product photos", "Direct any setting, surface or season"], visual: "ecom", flip: true },
+  { eyebrow: "From Product Shot to Video Ad", title: "AI-Directed Video for Performance Teams", text: "AI writes the hooks and sequence, then BannerBrain renders motion ads you can test against one another.", points: ["One photo, multiple message variants", "Exportable video files"], visual: "prompts" },
+  { eyebrow: "Speed as a Competitive Advantage", title: "From Webpage to Campaign Concepts", text: "AI analyzes a product or landing page, extracts the offer and drafts ads grounded in what the page states.", points: ["No manual creative brief", "Multilingual output", "Placement-ready downloads"], visual: "instant", flip: true },
+  { eyebrow: "Audience Intelligence", title: "AI Turns Context into Buyer Personas", text: "Models infer motivations, objections, channels and hooks, giving teams testable audience hypotheses in minutes.", points: ["Saved to the shared workspace", "Hooks mapped to each persona"], visual: "persona" },
+  { eyebrow: "Predict Before You Spend", title: "Scoring that Explains Its Judgment", text: "AI estimates attention, grades clarity, brand presence and call to action, then prioritizes what to change.", points: ["Component-level grades", "Ranked recommendations"], visual: "scoring", flip: true },
+  { eyebrow: "Competitive Intelligence", title: "Decide Where to Attack", text: "AI breaks down a competitor's offer, audience and proof, then proposes counter-positions for your next campaign.", points: ["Structured positioning analysis", "Printable reports for decision-makers"], visual: "competitor" },
 ];
 
 export const homeSteps: { title: string; text: string; visual: VisualName }[] = [
-  { title: "Import your brand in seconds", text: "Add your logo, colours, voice and audience once. Every tool in your workspace draws from the same brand profile.", visual: "utility" },
-  { title: "Select your ad type", text: "Choose a banner, a social post, a motion ad or copy only, then pick the placement sizes you need.", visual: "copy" },
-  { title: "Generate your ads", text: "Review the concepts, adjust any line or colour, score them and download the ones you want to run.", visual: "builder" },
+  { title: "Encode your brand", text: "Define identity, voice and audience once. Every AI workflow in the workspace applies them.", visual: "utility" },
+  { title: "Set the objective", text: "Choose banners, posts, video or copy, then select the placements that matter to the campaign.", visual: "copy" },
+  { title: "Generate, score and ship", text: "AI produces the options, scoring ranks them and your team approves what goes to market.", visual: "builder" },
 ];
 
-export const useCaseCards: [string, string, string, string][] = [
-  ["🏡", "Estate agents", "Listings that move", "Turn each new property page into a set of ads with consistent branding, ready the same afternoon."],
-  ["🛒", "Online shops", "More angles per product", "Try price, quality and gifting messages side by side without briefing a designer three times."],
-  ["🎨", "Brand teams", "Consistency without policing", "Colours, logo and voice live in one profile, so quick-turn work still looks like yours. Reviewers spend their time on ideas instead of corrections."],
-  ["🚀", "Founders", "Marketing before the first hire", "Draft personas, copy and creative in one sitting and put a first test live with confidence."],
-  ["🤝", "Agencies", "Client work in parallel", "Keep separate brand profiles per client and move between them without mixing assets."],
-  ["📣", "Social managers", "A calendar that fills itself", "Generate on-brand posts and captions for the week, then refine the ones with the strongest hooks."],
-  ["🧪", "Growth testers", "Structured experiments", "Cross headlines with images to build clean variant sets, then import results to see what won."],
-  ["🍔", "Restaurants", "Today's special, today", "Photograph a dish and have a vertical video and a feed ad before the lunch rush."],
-  ["👗", "Fashion labels", "Looks without a studio day", "Preview garments on generated models and in new settings before committing to a shoot."],
-  ["🧾", "Regulated sellers", "Fewer surprise rejections", "Run copy through the compliance checker to spot risky claims before a platform does."],
-  ["🎓", "Course creators", "Launch week sorted", "Produce headline variations for every module and keep visual style steady across the launch."],
-  ["🛠️", "Local services", "Look established", "Clean, readable ads with a clear call to action, even if design is not your trade."],
+export const useCaseCards: [IconName, string, string, string][] = [
+  ["home", "Real estate teams", "Listings to campaigns", "AI converts each property page into consistent ad sets the same day."],
+  ["card", "Online retailers", "More angles per SKU", "Test price, quality and gifting narratives side by side."],
+  ["grid", "Brand teams", "Governed consistency", "Identity rules travel with every generation, so reviewers focus on strategy."],
+  ["bolt", "Startups", "Go to market faster", "Personas, copy and creative assembled in one working session."],
+  ["users", "Agencies", "Parallel client delivery", "Separate brand profiles keep client work cleanly divided."],
+  ["text", "Social teams", "A fuller content calendar", "AI drafts posts and captions that editors refine and approve."],
+  ["chart", "Growth teams", "Disciplined experimentation", "Cross headlines with images, then import results to identify winners."],
+  ["target", "Restaurant groups", "Same-day promotions", "Photograph a dish and publish video and feed creative before service."],
+  ["image", "Fashion labels", "Lower sampling cost", "Preview looks on AI models before committing to a shoot."],
+  ["check", "Regulated sellers", "Reduced review risk", "Rules and AI flag risky claims before a platform does."],
+  ["doc", "Finance operations", "Invoices into data", "Gemini extracts line items and totals, and arithmetic checks flag exceptions."],
+  ["search", "Strategy teams", "Evidence for decisions", "Competitor analyzes and performance reports in one record."],
 ];

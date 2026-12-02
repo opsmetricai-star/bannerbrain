@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/Icon";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useWorkspace } from "@/components/app/Shell";
@@ -26,7 +27,7 @@ export default function Templates() {
   const lines = () => headlines.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 8);
   const make = (headline: string, subheadline = "", cta = tpl.cta, imagePath?: string): Design => ({ ...tpl, headline, subheadline, cta, imagePath, brandName: brand?.name || "", logoPath: brand?.logo_path || undefined });
   const batch = () => setGrid(lines().flatMap((h) => (images.length ? images : [undefined]).map((img) => make(h, brand?.audience ? `Made for ${brand.audience}`.slice(0, 90) : "", tpl.cta, img))).slice(0, 24));
-  async function localise() {
+  async function localize() {
     const h = lines()[0]; if (!h) return setError("Add a headline first.");
     const r = await run<{ translations: { headline: string; subheadline: string; cta: string }[] }>("localize", { headline: h, subheadline: "", cta: tpl.cta, languages });
     if (r) setGrid(r.output.translations.map((t) => make(t.headline, t.subheadline, t.cta, images[0])));
@@ -57,13 +58,13 @@ export default function Templates() {
             <label className="block"><span className="label">Button text</span><input className="input" value={tpl.cta} onChange={(e) => setTpl({ ...tpl, cta: e.target.value })} /></label>
             <form onSubmit={saveTemplate} className="flex gap-2"><input name="name" required placeholder="Template name" className="input" /><button className="btn btn-soft !px-4">Save</button></form>
           </div>
-          {list.length > 0 && <div className="panel">{list.map((t) => <div key={t.id} className="flex justify-between gap-2 py-1.5"><button className="cursor-pointer truncate hover:text-brand" onClick={() => setTpl(t.data)}>{t.name}</button><button aria-label={`Delete ${t.name}`} className="cursor-pointer text-red-700" onClick={async () => { if (confirm("Delete this template?")) { await supabase().from("templates").delete().eq("id", t.id); load(); } }}>✕</button></div>)}</div>}
+          {list.length > 0 && <div className="panel">{list.map((t) => <div key={t.id} className="flex justify-between gap-2 py-1.5"><button className="cursor-pointer truncate hover:text-brand" onClick={() => setTpl(t.data)}>{t.name}</button><button aria-label={`Delete ${t.name}`} className="cursor-pointer text-red-700" onClick={async () => { if (confirm("Delete this template?")) { await supabase().from("templates").delete().eq("id", t.id); load(); } }}><Icon name="close" /></button></div>)}</div>}
           <div className="panel space-y-3">
             <label className="block"><span className="label">Headlines (one per line)</span><textarea rows={4} className="input" value={headlines} onChange={(e) => setHeadlines(e.target.value)} /></label>
             <FilePick label={`Images (${images.length} added)`} onPick={async (f) => { try { const p = await uploadAsset(orgId, f, f.name); setImages((i) => [...i, p].slice(-4)); } catch (e) { setError((e as Error).message); } }} />
             <button className="btn btn-primary w-full" onClick={batch}>Build variant grid</button>
             <label className="block"><span className="label">Translate first headline into</span><input className="input" value={languages} onChange={(e) => setLanguages(e.target.value)} /></label>
-            <button className="btn btn-soft w-full" onClick={localise} disabled={busy}>{busy ? "Translating…" : "Localise with AI"}</button>
+            <button className="btn btn-soft w-full" onClick={localize} disabled={busy}>{busy ? "Translating…" : "Localize with AI"}</button>
           </div>
         </div>
         <div className="min-w-0">

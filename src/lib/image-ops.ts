@@ -1,6 +1,6 @@
 /** Deterministic pixel operations that run in the browser. */
 export function removeBackground(data: Uint8ClampedArray, w: number, h: number, tolerance: number) {
-  // Flood fill inward from the edges, matching the average corner colour.
+  // Flood fill inward from the edges, matching the average corner color.
   const corners = [0, w - 1, (h - 1) * w, h * w - 1];
   const ref = [0, 1, 2].map((c) => corners.reduce((s, p) => s + data[p * 4 + c], 0) / 4);
   const near = (p: number) => Math.hypot(data[p * 4] - ref[0], data[p * 4 + 1] - ref[1], data[p * 4 + 2] - ref[2]) <= tolerance;

@@ -22,7 +22,7 @@ export default function Scoring() {
   }
   return (
     <>
-      <Title title="Creative Scoring" text="AI judgement to compare drafts. Scores do not guarantee performance." />
+      <Title title="Creative Scoring" text="AI judgment to compare drafts. Scores do not guarantee performance." />
       <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
         <div className="space-y-4">
           <form onSubmit={submit} className="panel space-y-3">

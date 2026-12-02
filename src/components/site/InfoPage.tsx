@@ -1,9 +1,9 @@
 import { Cta, CtaButtons, SplitCard, type Split } from "./sections";
-import { LeadForm } from "./LeadForm";
+import { Icon, type IconName } from "../Icon";
 
-type Props = { h1: string; sub: string; splits?: Split[]; gridTitle?: string; grid?: [string, string, string][]; form?: React.ComponentProps<typeof LeadForm>; children?: React.ReactNode };
+type Props = { h1: string; sub: string; splits?: Split[]; gridTitle?: string; grid?: [IconName, string, string][]; children?: React.ReactNode };
 
-export function InfoPage({ h1, sub, splits, gridTitle, grid, form, children }: Props) {
+export function InfoPage({ h1, sub, splits, gridTitle, grid, children }: Props) {
   return (
     <>
       <section className="wrap rise py-14 text-center lg:py-20">
@@ -15,11 +15,10 @@ export function InfoPage({ h1, sub, splits, gridTitle, grid, form, children }: P
       {grid && (
         <section className="wrap py-14">
           {gridTitle && <h2 className="h2 mb-10 text-center">{gridTitle}</h2>}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{grid.map(([i, t, d]) => <div key={t} className="card p-7"><span className="grid size-12 place-items-center rounded-xl bg-brand-soft text-2xl">{i}</span><h3 className="mt-5 text-xl">{t}</h3><p className="mt-3 text-muted">{d}</p></div>)}</div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{grid.map(([i, t, d]) => <div key={t} className="card p-7"><span className="grid size-12 place-items-center rounded-xl bg-brand-soft text-brand"><Icon name={i} className="size-6" /></span><h3 className="mt-5 text-xl">{t}</h3><p className="mt-3 text-muted">{d}</p></div>)}</div>
         </section>
       )}
       {children}
-      {form && <section id="contact-sales" className="mx-auto max-w-2xl scroll-mt-28 px-4 py-14"><LeadForm {...form} /></section>}
       <Cta />
     </>
   );

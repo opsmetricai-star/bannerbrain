@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Empty, Note, Output, saveBlob, Title, useTool } from "@/components/app/ui";
 import { Report } from "@/components/Report";
-import { analyse, parseCsv, sampleCsv, type AdRow } from "@/lib/metrics";
+import { analyze, parseCsv, sampleCsv, type AdRow } from "@/lib/metrics";
 import { supabase } from "@/lib/supabase/client";
 
 type Row = { id: string; name: string; rows: AdRow[]; share_token: string | null };
@@ -30,7 +30,7 @@ export default function Insights() {
     setCurrent(r.data as Row); load();
   }
   async function advise() {
-    const a = analyse(current!.rows);
+    const a = analyze(current!.rows);
     const r = await run("insight-summary", { metrics: JSON.stringify({ account: a.total, creatives: a.creatives.slice(0, 25) }).slice(0, 8000) });
     if (r) setAdvice(r.output);
   }
