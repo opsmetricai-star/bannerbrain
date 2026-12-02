@@ -6,7 +6,7 @@ AI ad creative workspace: Next.js 15, React 19, TypeScript, Tailwind 4, Supabase
 
 1. `npm install`
 2. Copy `.env.example` to `.env.local` and fill it in.
-3. In the Supabase SQL editor, run `supabase/migrations/0001_init.sql` once on a fresh project.
+3. In the Supabase SQL editor, run `supabase/migrations/0001_init.sql` once on a fresh project, then `0002_grants.sql`.
 4. Supabase > Authentication > URL configuration: set the Site URL and add `<site>/auth/callback` to the redirect URLs.
 5. Optional: enable the Google provider in Supabase (the "Google" buttons need it).
 6. `npm run dev`

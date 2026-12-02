@@ -10,17 +10,16 @@ const B = "00000000-0000-0000-0000-00000000000b";
 async function boot() {
   const db = new PGlite();
   await db.exec(`
-    create role anon; create role authenticated;
+    create role anon; create role authenticated; create role service_role bypassrls;
     create schema auth; create schema storage;
     create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}', email_confirmed_at timestamptz default now());
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
     create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
     create table storage.objects (bucket_id text, name text);
     create function storage.foldername(n text) returns text[] language sql as $$ select string_to_array(n, '/') $$;
-    grant usage on schema public, auth to anon, authenticated;
-    alter default privileges in schema public grant all on tables to anon, authenticated;
+    grant usage on schema auth to anon, authenticated, service_role;
   `);
-  await db.exec(fs.readFileSync(new URL("../supabase/migrations/0001_init.sql", import.meta.url), "utf8"));
+  for (const f of ["0001_init", "0002_grants", "0002_grants"]) await db.exec(fs.readFileSync(new URL(`../supabase/migrations/${f}.sql`, import.meta.url), "utf8"));
   await db.exec(`insert into auth.users (id, email) values ('${A}', 'a@example.test'), ('${B}', 'b@example.test')`);
   const as = async (uid) => { await db.exec(`reset role; set test.uid = '${uid}'; set role authenticated;`); };
   return { db, as };
@@ -55,7 +54,7 @@ test("schema, row level security and plan limits", async () => {
   assert.equal((await db.query("select * from creatives")).rows.length, 0);
   await assert.rejects(db.query("select consume_download($1)", [ids[1]]), /not found/);
 
-  await db.exec("reset role; update organizations set plan = 'starter', period_start = now() - interval '40 days'");
+  await db.exec("reset role; set role service_role; update organizations set plan = 'starter', period_start = now() - interval '40 days'");
   await as(A);
   assert.equal((await db.query("select consume_download($1) ok", [ids[5]])).rows[0].ok, true, "paid window counts only current month");
   await db.exec("reset role; set test.uid = ''; set role anon;");
