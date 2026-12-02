@@ -1,9 +1,10 @@
 import type { IconName } from "@/components/Icon";
+import { available } from "./features";
 
 export type Item = { href: string; title: string; text: string; icon: IconName; badge?: string };
 export type Group = { label: string; items: Item[] };
 
-export const featureColumns: Group[][] = [
+const columns: Group[][] = [
   [{ label: "Generate", items: [
     { href: "/ad-creatives", title: "Ad Creatives", text: "AI concepts built for response", icon: "spark" },
     { href: "/generate-product-photoshoots", title: "Product Photoshoots", text: "AI scenes from product photos", icon: "image" },
@@ -25,7 +26,7 @@ export const featureColumns: Group[][] = [
     { href: "/creative-insights", title: "Creative Insights", text: "Rank performance and detect fatigue", icon: "chart" },
     { href: "/competitor-insights-ai", title: "Competitor Insights", text: "AI analysis of rival positioning", icon: "search" },
     { href: "/compliance-checker", title: "Compliance Checker", text: "Flag policy risk before review", icon: "check" },
-    { href: "/invoice-extraction", title: "Invoice Extraction", text: "Gemini turns invoices into data", icon: "doc" },
+    { href: "/invoice-extraction", title: "Invoice Extraction", text: "AI turns invoices into data", icon: "doc" },
   ] }],
   [
     { label: "Predict", items: [{ href: "/creative-scoring", title: "Creative Scoring", text: "AI grades creative before spend", icon: "target" }] },
@@ -33,6 +34,8 @@ export const featureColumns: Group[][] = [
     { label: "BannerBrain Pro", items: [{ href: "/why-go-pro", title: "Why Go Pro", text: "More volume, brands and seats", icon: "bolt" }] },
   ],
 ];
+
+export const featureColumns = columns.map((c) => c.map((g) => ({ ...g, items: g.items.filter((i) => available(i.href)) })));
 
 export const solutionGroups: Group[] = [
   { label: "BannerBrain for", items: [

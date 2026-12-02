@@ -99,8 +99,8 @@ export const features: Record<string, FeaturePage> = {
     ["Rules", "Consistent Platform Checks", "Length, capitalization, guarantee and personal-attribute rules run every time.", "Meta, Google, TikTok and LinkedIn", "compliance"],
     ["Judgment", "AI Review with Rewrites", "Models rate risk and propose safer wording. This is guidance, not legal advice.", "Risk level|Rewritten copy", "copy"],
   ], faq: [["Does a pass guarantee approval?", "No. Platforms make the final decision."]] },
-  "invoice-extraction": { title: "AI Invoice Extraction", h1: "Gemini Turns Invoices into Verified Spend Data", sub: "AI reads media, agency and supplier invoices, extracts every line and flags arithmetic exceptions for review.", hero: "invoice", rows: [
-    ["Extraction", "Documents into Structured Records", "Upload a PDF or image. Gemini captures vendor, dates, line items, tax and totals.", "PDF, PNG, JPEG and WebP|Editable fields", "invoice"],
+  "invoice-extraction": { title: "AI Invoice Extraction", h1: "AI Turns Invoices into Verified Spend Data", sub: "AI reads media, agency and supplier invoices, extracts every line and flags arithmetic exceptions for review.", hero: "invoice", rows: [
+    ["Extraction", "Documents into Structured Records", "Upload a PDF or image. AI captures vendor, dates, line items, tax and totals.", "PDF, PNG, JPEG and WebP|Editable fields", "invoice"],
     ["Control", "Deterministic Exception Checks", "Line amounts, subtotals and totals are recalculated, never assumed.", "Mismatch alerts|Human approval", "invoice"],
     ["Operations", "Ready for Finance", "Export one invoice or the full register to CSV.", "Workspace history|Formula-safe export", "invoice"],
   ], faq: [["Should extracted values be reviewed?", "Yes. AI extraction can misread documents. Confirm values before payment or posting."]] },

@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { FeatureView } from "@/components/site/FeatureView";
 import { features } from "@/content/pages";
+import { available } from "@/lib/features";
 
 type P = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
-export const generateStaticParams = () => Object.keys(features).map((k) => ({ slug: k.split("/") }));
+export const generateStaticParams = () => Object.keys(features).filter((k) => available(`/${k}`)).map((k) => ({ slug: k.split("/") }));
 
 export async function generateMetadata({ params }: P) {
   const p = features[(await params).slug.join("/")];

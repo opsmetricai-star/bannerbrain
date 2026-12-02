@@ -130,7 +130,6 @@ export function Pricing() {
             <thead><tr><th className="py-3 font-display text-lg">Compare plans</th>{paidPlans.map((p) => <th key={p.id} className="px-3 text-center font-display text-lg">{p.name}</th>)}</tr></thead>
             <tbody>{comparison.map(([name, vals]) => <tr key={name} className="border-t border-panel"><td className="py-3.5">{name}</td>{vals.map((v, i) => <td key={i} className="text-center font-semibold">{v === true ? <Icon name="check" className="text-brand" /> : v}</td>)}</tr>)}</tbody>
           </table>
-          <p className="mt-4 text-xs text-muted">*AI image generation is subject to model capacity.</p>
         </div>
         <p className="mt-6 text-center text-muted">Model the production savings for your team with the <Link href="/roi-calculator" className="text-brand underline">ROI calculator</Link>.</p>
       </div>
@@ -143,7 +142,7 @@ export const homeFaq: [string, string][] = [
   ["What is a download credit?", "A download credit is used when a finished creative is first downloaded. Monthly allowances reset each billing month."],
   ["What is a brand profile?", "It stores name, logo, colors, voice and audience. Every AI workflow applies it to keep output consistent."],
   ["How much AI capacity is included?", "Each plan carries a daily AI request allowance. Layout editing is unlimited."],
-  ["Which imagery can teams use?", "Upload owned photography and logos, or generate images with AI, subject to model capacity."],
+  ["Which imagery can teams use?", "Upload your owned photography and logos. Layouts and video are composed around them."],
   ["How does AI write ad copy?", "Models apply AIDA, PAS and BAB frameworks to your offer and brand profile."],
   ["How does Creative Insights work?", "Import a CSV from your ad platform. BannerBrain computes performance, ranks creatives, flags fatigue and generates recommendations."],
   ["How many people can use a workspace?", "Starter includes one seat, Plus includes three and Pro includes ten."],

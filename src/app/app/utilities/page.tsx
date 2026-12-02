@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { FilePick, fileToDataUrl, loadImage, Note, Title, useDownload, useTool } from "@/components/app/ui";
 import { sizes } from "@/lib/banner";
+import { imageGeneration } from "@/lib/features";
 import { removeBackground, sharpen } from "@/lib/image-ops";
 import { supabase } from "@/lib/supabase/client";
 
@@ -55,7 +56,7 @@ export default function Utilities() {
   return (
     <>
       <Title title="Creative Utility Suite" />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{ops.map(([id, t, d]) => <button key={id} onClick={() => { setOp(id); setOut(""); }} className={`panel cursor-pointer text-left ${op === id ? "!border-brand ring-2 ring-brand-soft" : ""}`}><b className="font-display text-lg">{t}</b><span className="mt-1 block text-xs text-muted">{d}</span></button>)}</div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{ops.filter(([id]) => imageGeneration || id !== "enhance").map(([id, t, d]) => <button key={id} onClick={() => { setOp(id); setOut(""); }} className={`panel cursor-pointer text-left ${op === id ? "!border-brand ring-2 ring-brand-soft" : ""}`}><b className="font-display text-lg">{t}</b><span className="mt-1 block text-xs text-muted">{d}</span></button>)}</div>
       <div className="mt-6 grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className="panel space-y-3 self-start">
           <FilePick label="Image" onPick={(f) => { setFile(f); setOut(""); }} />

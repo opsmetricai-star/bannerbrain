@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { available } from "@/lib/features";
 import { supabase } from "@/lib/supabase/client";
 import { Icon, type IconName } from "../Icon";
 import { Logo } from "../site/Logo";
@@ -43,7 +44,7 @@ export function Shell({ orgId, email, children }: { orgId: string; email: string
       <div className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
         <aside className={`${open ? "block" : "hidden"} fixed inset-0 top-[62px] z-40 overflow-y-auto bg-white p-4 lg:sticky lg:top-0 lg:block lg:h-screen lg:border-r lg:border-panel`}>
           <div className="mb-5 hidden px-2 lg:block"><Logo /></div>
-          {nav.map(([group, items]) => <div key={group} className="mb-4"><p className="mb-1 px-3 text-[11px] font-bold uppercase text-brand">{group}</p>{items.map(([h, l, i]) => <Link key={h} href={h} className={`flex items-center gap-2.5 rounded-lg px-3 py-2 font-medium ${path === h ? "bg-brand-soft text-brand" : "hover:bg-page"}`}><Icon name={i} className="size-4" />{l}{h === "/app/notifications" && unread > 0 && <span className="ml-auto rounded-full bg-brand px-2 text-[11px] text-white">{unread}</span>}</Link>)}</div>)}
+          {nav.map(([group, items]) => <div key={group} className="mb-4"><p className="mb-1 px-3 text-[11px] font-bold uppercase text-brand">{group}</p>{items.filter(([h]) => available(h)).map(([h, l, i]) => <Link key={h} href={h} className={`flex items-center gap-2.5 rounded-lg px-3 py-2 font-medium ${path === h ? "bg-brand-soft text-brand" : "hover:bg-page"}`}><Icon name={i} className="size-4" />{l}{h === "/app/notifications" && unread > 0 && <span className="ml-auto rounded-full bg-brand px-2 text-[11px] text-white">{unread}</span>}</Link>)}</div>)}
           <form action="/auth/signout" method="post"><button className="btn btn-soft w-full">Log out</button></form>
         </aside>
         <div className="min-w-0">

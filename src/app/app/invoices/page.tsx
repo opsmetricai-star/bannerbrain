@@ -43,7 +43,7 @@ export default function Invoices() {
 
   return (
     <>
-      <Title title="Invoice Extraction" text="Gemini reads media, agency and supplier invoices. Deterministic checks verify the arithmetic.">{list.length > 0 && <button className="btn btn-soft" onClick={() => csv(list.map((x) => x.output), "invoices.csv")}>Export all as CSV</button>}</Title>
+      <Title title="Invoice Extraction" text="AI reads media, agency and supplier invoices. Deterministic checks verify the arithmetic.">{list.length > 0 && <button className="btn btn-soft" onClick={() => csv(list.map((x) => x.output), "invoices.csv")}>Export all as CSV</button>}</Title>
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <div className="space-y-4">
           <div className="panel"><label className="block"><span className="label">Invoice file (PDF, PNG, JPEG or WebP)</span><input type="file" className="input" disabled={busy} accept="application/pdf,image/png,image/jpeg,image/webp" onChange={(e) => { const f = e.target.files?.[0]; if (f) extract(f); e.target.value = ""; }} /></label></div>

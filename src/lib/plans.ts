@@ -13,6 +13,6 @@ export const paidPlans = [plans.starter, plans.plus, plans.pro];
 
 export const comparison: [string, (boolean | string)[]][] = [
   ["Download credits / month", ["20", "100", "300"]], ["Brand limit", ["1", "3", "10"]], ["Team seats", ["1", "3", "10"]], ["AI requests / day", ["60", "150", "500"]],
-  ["Ad creative studio", [true, true, true]], ["Texts & headlines", [true, true, true]], ["AI image tools*", [true, true, true]], ["Motion video export", [true, true, true]],
+  ["Ad creative studio", [true, true, true]], ["Texts & headlines", [true, true, true]], ["Invoice extraction", [true, true, true]], ["Motion video export", [true, true, true]],
   ["Creative scoring", [true, true, true]], ["Compliance checker", [true, true, true]], ["Competitor insights", [true, true, true]], ["Creative insights from CSV", [true, true, true]], ["Custom templates & batches", [true, true, true]],
 ];

@@ -69,3 +69,10 @@ Added invoice extraction (/app/invoices), removed emojis, lead forms and the con
 limited public call-to-action buttons to account actions, added /checkout and /auth/confirm, and rewrote copy for business buyers.
 Earlier sections above that mention the removed pages are superseded.
 Open: Gemini key refused (403) so no AI workflow is verified; no live deployment; no support contact channel; legal pages need legal review.
+
+## AI verification (2 December 2026)
+
+With a working Gemini key, the hosted end-to-end run passed in full, including every text, vision and invoice workflow (earlier statements that AI is unverified are superseded).
+Google returned intermittent 503 "high demand" errors in preceding runs; the server now falls back across five models and retries.
+Image generation has no quota on this key, so photoshoot, AI image and face enhancement features are hidden (NEXT_PUBLIC_IMAGE_GENERATION=off).
+Groq support is included but dormant until GROQ_API_KEY is set; it is tested only against a stubbed response.

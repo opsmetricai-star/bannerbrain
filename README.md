@@ -21,7 +21,9 @@ AI ad creative workspace: Next.js 15, React 19, TypeScript, Tailwind 4, Supabase
 | NEXT_PUBLIC_SUPABASE_URL | public | Supabase project URL |
 | NEXT_PUBLIC_SUPABASE_ANON_KEY | public | Supabase anon key |
 | SUPABASE_SERVICE_ROLE_KEY | server | Used only by the Stripe webhook |
-| GEMINI_API_KEY | server | AI workflows |
+| GROQ_API_KEY | server | AI workflows (preferred when set) |
+| NEXT_PUBLIC_IMAGE_GENERATION | public | `on` shows photoshoot and image tools; needs paid Gemini |
+| GEMINI_API_KEY | server | AI fallback and image generation |
 | GEMINI_TEXT_MODELS | server | Comma-separated fallback list |
 | GEMINI_IMAGE_MODEL | server | Image model (needs paid quota) |
 | STRIPE_WEBHOOK_SECRET | server | Verifies webhook signatures |
