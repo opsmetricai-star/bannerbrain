@@ -42,16 +42,23 @@ help, contact, about, sample playbook, 5 legal pages, login, signup, password re
 | Motion / product / fashion video | Browser canvas animation recorded to WebM | Not tested while signed in. No generative footage |
 | UGC video | Script and storyboard only | No synthetic presenter |
 | Background removal, upscaling, resizing | Browser pixel operations (plain backdrops only) | Background removal checked |
-| Brands, library, templates, notifications, settings, team invites, billing | Supabase with RLS | SQL tested in embedded Postgres; not yet exercised on the hosted project |
+| Brands, library, templates, notifications, settings, team invites, billing | Supabase with RLS | Data layer verified on the hosted project |
 
 ## Not built
 
 Direct ad-platform publishing or account sync, stock photo library, competitor traffic estimates, fine-tuning,
 connected TV or blog-to-video, affiliate tracking and payouts, invite emails, self-service plan switching, multi-language site.
 
+## Hosted verification (2 December 2026, tests/e2e.live.mjs)
+
+Passed against the hosted Supabase project with two throwaway accounts (deleted afterwards): sign-in, protected routes (21 pages return 200), brand limit, private uploads, workspace isolation, credit and daily AI limits, share links, templates, settings, contact form, webhook signature rejection, simulated plan activation and cancellation, team invite, sign-out.
+
+AI through the app: only ad-creatives succeeded. Google then returned 403 "free tier is not available for this project" for the models probed, so the other workflows failed. They had passed earlier when called directly. Enable billing on the Gemini project and rerun.
+
 ## Outstanding verification
 
-- [ ] Run the migration on the hosted Supabase project
-- [ ] Sign-up, login, recovery and every signed-in screen against the hosted project
-- [ ] Stripe webhook end to end (needs signing secret and a deployed URL)
-- [ ] Google sign-in (provider currently disabled in Supabase)
+- [ ] Rerun the AI section after Gemini billing is enabled
+- [ ] Click through signed-in screens in a browser (canvas export, video recording, uploads)
+- [ ] Email sign-up confirmation and password recovery emails
+- [ ] Real Stripe checkout and webhook (needs signing secret and a deployed URL)
+- [ ] Google sign-in (provider disabled in Supabase)

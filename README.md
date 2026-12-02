@@ -40,6 +40,7 @@ Import the repository, add the variables above, deploy, then update the Supabase
 
 - `npm test`: database migration, row level security, credit limits, metrics, compliance rules, URL safety, webhook signatures.
 - `node --env-file=.env.local tests/ai.live.mjs`: live Gemini workflows.
+- `tests/e2e.live.mjs`: full run against the connected project and a local server (see the header of the file).
 - `node --env-file=.env.local tests/supabase.check.mjs`: checks the connected project has the schema.
 
 See `docs/AUDIT-AND-CHECKLIST.md` for the reference audit, scope and known limitations.
