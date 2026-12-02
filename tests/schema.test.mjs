@@ -59,6 +59,6 @@ test("schema, row level security and plan limits", async () => {
   assert.equal((await db.query("select consume_download($1) ok", [ids[5]])).rows[0].ok, true, "paid window counts only current month");
   await db.exec("reset role; set test.uid = ''; set role anon;");
   await db.query("insert into leads (kind, name, email, message) values ('contact','n','e@example.test','m')");
-  assert.equal((await db.query("select * from leads")).rows.length, 0);
+  await assert.rejects(db.query("select * from leads"), /permission denied/);
   await assert.rejects(db.query("select consume_ai()"), /permission denied/);
 });
